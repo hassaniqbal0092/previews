@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visit Us | Preview website for Samantha Gibson Therapies</title>
+<meta name="description" content="Preview website made by Hassan Iqbal for Samantha Gibson Therapies, Consett. Not the official website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2314233A' d='M12 2 4 5.5v6c0 5.2 3.4 9 8 10.5 4.6-1.5 8-5.3 8-10.5v-6L12 2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-soft theme-dental">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="breadcrumb">Visit Us</span>
+      <h1>Visit Us</h1>
+      <p>26 Middle Street, Consett DH8 5QJ.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid grid-2" style="gap:32px;align-items:start;">
+        <div><iframe class="map-embed" id="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Consett"></iframe></div>
+        <div>
+          <h2 style="font-size:1.4rem;">Find Us</h2>
+          <div class="stack" id="area-list" style="margin-top:16px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container text-center">
+      <h2>Not Sure Which Treatment?</h2>
+      <p style="max-width:56ch;margin:0 auto 20px;">Give us a call and we'll help you choose.</p>
+      <div class="hero-cta-row" style="justify-content:center;">
+        <a class="btn btn-emergency" data-call=""></a>
+        <a class="btn btn-outline" data-msg=""></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<div id="sticky-cta"></div>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const CFG = window.SITE_CONFIG;
+  const I = window.icon;
+  document.querySelectorAll("[data-call]").forEach(a => { a.href = CFG.contact.phoneHref; a.innerHTML = I(CFG.ui.callIcon || "phone") + " " + (a.dataset.call || CFG.ui.callLabel || ((CFG.ui.callWord || "Call") + " " + CFG.contact.phoneDisplay)); });
+  document.querySelectorAll("[data-msg]").forEach(a => { a.href = CFG.ui.msgHref; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = I(CFG.ui.msgIcon) + " " + (a.dataset.msg || CFG.ui.msgLabel); });
+  const testi = t => `
+    <div class="card testimonial-card">
+      <span class="stars">${"★".repeat(t.rating)}</span>
+      <p class="quote">&ldquo;${t.text}&rdquo;</p>
+      <div class="testimonial-meta"><strong>${t.name}</strong> · ${t.service}<br>${t.location}</div>
+    </div>`;
+
+  document.getElementById("map-frame").src = CFG.contact.mapEmbedSrc;
+  document.getElementById("area-list").innerHTML = CFG.serviceArea.towns.map(t => `
+    <div class="area-item"><span class="area-name">${I("mapPin","icon-inline")} ${t.name}</span></div>`).join("");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Menu | Preview website for koffee grounds</title>
+<meta name="description" content="Preview website made by Hassan Iqbal for koffee grounds, Melfort. Not the official website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2314233A' d='M12 2 4 5.5v6c0 5.2 3.4 9 8 10.5 4.6-1.5 8-5.3 8-10.5v-6L12 2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-soft theme-bakery">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="breadcrumb">Menu</span>
+      <h1>Our Menu</h1>
+      <p>Espresso drinks, lattes and sweet treats.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container"><div id="service-details"></div></div>
+  </section>
+  <section class="cta-band">
+    <div class="container">
+      <h2>Time for a Coffee?</h2>
+      <p>Stop in at 518 Main St, or give us a call.</p>
+      <div class="hero-cta-row">
+        <a class="btn btn-dark" data-call=""></a>
+        <a class="btn btn-outline-light" data-msg=""></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<div id="sticky-cta"></div>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const CFG = window.SITE_CONFIG;
+  const I = window.icon;
+  document.querySelectorAll("[data-call]").forEach(a => { a.href = CFG.contact.phoneHref; a.innerHTML = I(CFG.ui.callIcon || "phone") + " " + (a.dataset.call || CFG.ui.callLabel || ((CFG.ui.callWord || "Call") + " " + CFG.contact.phoneDisplay)); });
+  document.querySelectorAll("[data-msg]").forEach(a => { a.href = CFG.ui.msgHref; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = I(CFG.ui.msgIcon) + " " + (a.dataset.msg || CFG.ui.msgLabel); });
+  const testi = t => `
+    <div class="card testimonial-card">
+      <span class="stars">${"★".repeat(t.rating)}</span>
+      <p class="quote">&ldquo;${t.text}&rdquo;</p>
+      <div class="testimonial-meta"><strong>${t.name}</strong> · ${t.service}<br>${t.location}</div>
+    </div>`;
+
+  document.getElementById("service-details").innerHTML = CFG.services.map(s => `
+    <div class="service-detail" id="${s.id}">
+      <div class="service-detail-head">
+        <div style="display:flex;gap:14px;align-items:flex-start;">
+          <div class="service-icon">${I(s.icon)}</div>
+          <div>
+            <h3>${s.name}</h3>
+            ${s.emergency ? `<span class="badge-emergency">${I("bolt")} Emergency Service</span>` : ""}
+          </div>
+        </div>
+        <a href="${CFG.contact.phoneHref}" class="btn btn-outline btn-sm">${CFG.ui.askLabel}</a>
+      </div>
+      <p>${s.shortDesc}</p>
+      <strong style="font-family:var(--font-head);font-size:0.82rem;text-transform:uppercase;letter-spacing:0.03em;color:var(--ink-soft);">Includes</strong>
+      <ul>${s.covers.map(c => `<li>${c}</li>`).join("")}</ul>
+      ${s.whenToCall ? `<div class="service-meta-row"><div class="meta-block" style="max-width:60ch;"><strong>${s.whenLabel || "When to Call"}</strong>${s.whenToCall}</div></div>` : ""}
+    </div>`).join("");
+});
+</script>
+</body>
+</html>

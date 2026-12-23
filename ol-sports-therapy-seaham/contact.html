@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact | Preview website for OL Sports Therapy</title>
+<meta name="description" content="Preview website made by Hassan Iqbal for OL Sports Therapy, Seaham. Not the official website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2314233A' d='M12 2 4 5.5v6c0 5.2 3.4 9 8 10.5 4.6-1.5 8-5.3 8-10.5v-6L12 2Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-soft theme-dental">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="breadcrumb">Contact</span>
+      <h1>Get In Touch</h1>
+      <p>Call, send a message on Facebook, or book online.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid grid-2" style="gap:36px;align-items:start;">
+        <div>
+          <div class="grid grid-2" id="contact-cards" style="margin-bottom:24px;"></div>
+          <div class="card" style="margin-bottom:24px;">
+            <h3 style="font-size:1.05rem;">Hours</h3>
+            <ul class="stack" id="hours-list"></ul>
+            <p id="hours-note" style="margin-top:10px;color:var(--accent);font-weight:600;"></p>
+          </div>
+        </div>
+        <div>
+          <iframe class="map-embed" id="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Seaham"></iframe>
+          <p style="margin-top:10px;font-size:0.85rem;color:var(--steel);">Room 4, Urban Creative, 1 Spectrum Business Park, Seaham SR7 7PR</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<div id="sticky-cta"></div>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const CFG = window.SITE_CONFIG;
+  const I = window.icon;
+  document.querySelectorAll("[data-call]").forEach(a => { a.href = CFG.contact.phoneHref; a.innerHTML = I(CFG.ui.callIcon || "phone") + " " + (a.dataset.call || CFG.ui.callLabel || ((CFG.ui.callWord || "Call") + " " + CFG.contact.phoneDisplay)); });
+  document.querySelectorAll("[data-msg]").forEach(a => { a.href = CFG.ui.msgHref; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = I(CFG.ui.msgIcon) + " " + (a.dataset.msg || CFG.ui.msgLabel); });
+  const testi = t => `
+    <div class="card testimonial-card">
+      <span class="stars">${"★".repeat(t.rating)}</span>
+      <p class="quote">&ldquo;${t.text}&rdquo;</p>
+      <div class="testimonial-meta"><strong>${t.name}</strong> · ${t.service}<br>${t.location}</div>
+    </div>`;
+
+  const cards = [
+    [CFG.contact.phoneHref, CFG.ui.callIcon || "phone", CFG.ui.callShort || "Call", CFG.contact.phoneDisplay, ""],
+    [CFG.ui.msgHref, CFG.ui.msgIcon, CFG.ui.msgShort, CFG.ui.msgIcon === "whatsapp" ? "Tap to chat" : "Send us a message", ' target="_blank" rel="noopener"'],
+  ];
+  if (CFG.ui.msgIcon === "whatsapp" && CFG.contact.smsHref) cards.push([CFG.contact.smsHref, "text", "Text", CFG.contact.phoneDisplay, ""]);
+  document.getElementById("contact-cards").innerHTML = cards.map(c => `
+    <a href="${c[0]}"${c[4]} class="card" style="text-align:center;">
+      <div class="service-icon" style="margin:0 auto 8px;">${I(c[1])}</div>
+      <h3 style="font-size:1rem;">${c[2]}</h3>
+      <p style="font-size:0.9rem;">${c[3]}</p>
+    </a>`).join("");
+  document.getElementById("hours-list").innerHTML = CFG.hours.regular.map(h => `<li>${h.days}: <strong>${h.time}</strong></li>`).join("");
+  document.getElementById("hours-note").textContent = CFG.hours.emergencyNote;
+  document.getElementById("map-frame").src = CFG.contact.mapEmbedSrc;
+});
+</script>
+</body>
+</html>
